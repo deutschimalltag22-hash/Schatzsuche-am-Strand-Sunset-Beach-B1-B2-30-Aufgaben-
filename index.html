@@ -1,0 +1,1139 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Schatzsuche am Strand – Sunset Beach (B1→B2) – 30 Aufgaben</title>
+<style>
+  :root{
+    --bg1:#ffb56b;   /* sun */
+    --bg2:#ff6a88;   /* sunset pink */
+    --bg3:#6b4de6;   /* violet */
+    --sea:#0b1a2b;
+    --card:#ffffff0f;
+    --card2:#ffffff12;
+    --line:#ffffff26;
+    --text:#fbfbff;
+    --muted:#ffe9d6cc;
+    --sand:#f4d7a6;
+    --gold:#ffd28a;
+    --good:#57d38c;
+    --bad:#ff6b6b;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 520px at 18% 8%, var(--bg1) 0%, transparent 55%),
+      radial-gradient(920px 600px at 78% 18%, var(--bg2) 0%, transparent 55%),
+      radial-gradient(1100px 700px at 50% 110%, var(--bg3) 0%, #0b0f1a 58%);
+    min-height:100vh;
+  }
+
+  .wrap{max-width:1120px;margin:22px auto;padding:0 18px}
+
+  .card{
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    box-shadow:0 20px 70px rgba(0,0,0,.38);
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* subtle "sand grain" overlay */
+  .card:before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.14) 0, transparent 60%),
+      radial-gradient(1px 1px at 62% 55%, rgba(255,255,255,.10) 0, transparent 60%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.10) 0, transparent 60%),
+      radial-gradient(1px 1px at 78% 22%, rgba(255,255,255,.12) 0, transparent 60%);
+    opacity:.55;
+    pointer-events:none;
+    mix-blend-mode:overlay;
+  }
+  .card > *{position:relative; z-index:2}
+
+  h1{margin:0 0 8px 0;font-size:28px;letter-spacing:.2px}
+  .sub{margin:0 0 14px 0;color:var(--muted);line-height:1.55}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+  .pill{
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+    border:1px solid rgba(255,210,138,.35);
+    background:rgba(255,210,138,.10);
+    color:var(--gold);
+  }
+  .pill.good{border-color:rgba(87,211,140,.45);background:rgba(87,211,140,.12);color:var(--good)}
+  .pill.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.12);color:var(--bad)}
+
+  .bar{
+    height:10px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.18);
+    overflow:hidden;margin:14px 0 0 0;
+  }
+  .bar > div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, rgba(255,210,138,.95), rgba(255,255,255,.75));
+    transition:width .35s;
+  }
+
+  /* wave divider */
+  .wave{
+    margin:16px 0 8px 0;
+    height:22px;
+    opacity:.8;
+  }
+
+  .grid2{display:grid;grid-template-columns:1.55fr .9fr;gap:12px;align-items:start}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr}}
+
+  .panel{
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(10,14,24,.25);
+    border-radius:14px;
+    padding:16px;
+    backdrop-filter: blur(6px);
+  }
+
+  .scene{
+    white-space:pre-line;
+    line-height:1.62;
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;
+    padding:16px;
+  }
+
+  .prompt{margin:14px 0 8px 0;font-weight:800;color:#fff}
+
+  .choices{display:grid;gap:10px;margin-top:10px}
+
+  button{
+    width:100%;
+    text-align:left;
+    border-radius:12px;
+    padding:12px 12px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.18);
+    color:var(--text);
+    cursor:pointer;
+    transition:transform .06s, background .2s, border-color .2s, box-shadow .2s;
+  }
+  button:hover{
+    background:rgba(0,0,0,.24);
+    border-color:rgba(255,210,138,.45);
+    box-shadow:0 0 0 2px rgba(255,210,138,.10) inset;
+  }
+  button:active{transform:scale(.996)}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+
+  .inputRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  input[type="text"]{
+    flex:1 1 360px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.22);
+    color:var(--text);
+    outline:none;
+  }
+
+  .feedback{
+    margin-top:12px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.20);
+    display:none;
+    white-space:pre-line;
+    line-height:1.55;
+  }
+  .feedback.good{border-color:rgba(87,211,140,.45);background:rgba(87,211,140,.10)}
+  .feedback.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.10)}
+
+  .hint{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    display:none;
+  }
+
+  .inv{
+    border:1px dashed rgba(255,210,138,.35);
+    background:rgba(255,210,138,.08);
+    border-radius:14px;
+    padding:14px;
+  }
+  .inv b{color:var(--gold)}
+  .inv ul{margin:10px 0 0 18px}
+  .muted{color:var(--muted)}
+  .footerRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .right{margin-left:auto}
+
+  /* tiny “compass” badge */
+  .compass{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.16);
+    color:var(--muted);
+    font-size:13px;
+  }
+  .dot{
+    width:10px;height:10px;border-radius:999px;
+    background:radial-gradient(circle at 30% 30%, #fff 0%, rgba(255,210,138,.95) 40%, rgba(255,210,138,.25) 72%);
+    box-shadow:0 0 12px rgba(255,210,138,.35);
+  }
+
+  /* draggable order */
+  .list{margin:10px 0 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .dragItem{
+    user-select:none;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.18);
+    cursor:grab;
+  }
+  .dragItem:active{cursor:grabbing}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Schatzsuche am Strand <span class="muted">(Sunset Beach • B1 → B2 • 30 Aufgaben)</span></h1>
+    <p class="sub">
+      <b>So funktioniert das Spiel:</b><br>
+      • Du bist am Strand. Jede richtige Lösung bringt dich zur nächsten Spur.<br>
+      • <b>Nur richtig</b> = weiter. Falsch = du bleibst stehen.<br>
+      • Du hast <b>9 Fehlversuche</b>. Danach endet die Schatzsuche.<br>
+      • Du sammelst <b>Funde</b> im Inventar (Koordinaten/Codewörter). Ohne Inventar keine Schatzkiste.
+    </p>
+
+    <div class="row">
+      <div class="compass"><span class="dot"></span><span id="compassText">Kompass: Startpunkt</span></div>
+      <div class="pill" id="pillStation">Station 1/6</div>
+      <div class="pill" id="pillLevel">Niveau: B1</div>
+      <div class="pill good" id="pillPuzzles">Aufgabe: 1/30</div>
+      <div class="pill bad" id="pillMistakes">Fehler: 0/9</div>
+      <div class="pill" id="pillGoal">Ziel: Start</div>
+      <button class="ghost right" id="btnReset">Neu starten</button>
+    </div>
+
+    <div class="bar"><div id="barFill"></div></div>
+
+    <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,32 C120,52 240,12 360,32 C480,52 600,92 720,72 C840,52 960,12 1080,32 C1140,42 1170,48 1200,52 L1200,120 L0,120 Z"
+            fill="rgba(255,255,255,0.10)"></path>
+      <path d="M0,50 C140,80 260,10 380,42 C520,80 640,110 760,78 C900,30 1000,18 1200,60 L1200,120 L0,120 Z"
+            fill="rgba(255,210,138,0.10)"></path>
+    </svg>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="scene" id="sceneText"></div>
+        <div class="prompt" id="promptText"></div>
+        <div id="ui"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="hint" id="hint"></div>
+        <div class="footerRow">
+          <span class="muted" id="meta"></span>
+          <span class="right muted" id="saveState"></span>
+        </div>
+      </div>
+
+      <div class="inv">
+        <b>Inventar (Funde)</b>
+        <div class="muted" style="margin-top:6px">
+          Du brauchst am Ende: <b>Koordinate A</b>, <b>Koordinate B</b> und <b>Schlüsselwort C</b>.
+        </div>
+        <ul id="invList"></ul>
+        <div class="muted" style="margin-top:10px">
+          Tipp: Lies die Funde im Inventar, bevor du den Finalcode eingibst.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =========================
+   Engine
+   ========================= */
+const MAX_MISTAKES = 9;
+
+const game = {
+  stationIndex: 0,
+  puzzleIndex: 0,
+  mistakes: 0,
+  inventory: []
+};
+
+const el = {
+  compassText: document.getElementById("compassText"),
+  pillStation: document.getElementById("pillStation"),
+  pillLevel: document.getElementById("pillLevel"),
+  pillPuzzles: document.getElementById("pillPuzzles"),
+  pillMistakes: document.getElementById("pillMistakes"),
+  pillGoal: document.getElementById("pillGoal"),
+  barFill: document.getElementById("barFill"),
+  sceneText: document.getElementById("sceneText"),
+  promptText: document.getElementById("promptText"),
+  ui: document.getElementById("ui"),
+  feedback: document.getElementById("feedback"),
+  hint: document.getElementById("hint"),
+  meta: document.getElementById("meta"),
+  saveState: document.getElementById("saveState"),
+  btnReset: document.getElementById("btnReset"),
+  invList: document.getElementById("invList")
+};
+
+function normalize(s){
+  return (s||"")
+    .toLowerCase()
+    .replace(/[ä]/g,"ae").replace(/[ö]/g,"oe").replace(/[ü]/g,"ue").replace(/ß/g,"ss")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function addInv(item){
+  if(!game.inventory.includes(item)){
+    game.inventory.push(item);
+    renderInventory();
+    save();
+  }
+}
+function renderInventory(){
+  el.invList.innerHTML = "";
+  if(game.inventory.length === 0){
+    const li = document.createElement("li");
+    li.textContent = "— noch nichts gefunden —";
+    li.className = "muted";
+    el.invList.appendChild(li);
+    return;
+  }
+  game.inventory.forEach(it=>{
+    const li = document.createElement("li");
+    li.textContent = it;
+    el.invList.appendChild(li);
+  });
+}
+function totalPuzzles(){ return stations.reduce((s,st)=>s+st.puzzles.length,0); }
+function solvedSoFar(){
+  let c=0;
+  for(let si=0; si<stations.length; si++){
+    const st=stations[si];
+    if(si<game.stationIndex) c+=st.puzzles.length;
+    if(si===game.stationIndex) c+=game.puzzleIndex;
+  }
+  return c;
+}
+function save(){
+  try{
+    localStorage.setItem("sunset_beach_treasure_state", JSON.stringify(game));
+    el.saveState.textContent = "Status gespeichert.";
+    setTimeout(()=> el.saveState.textContent="", 850);
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem("sunset_beach_treasure_state");
+    if(!raw) return;
+    const obj = JSON.parse(raw);
+    if(typeof obj.stationIndex==="number") game.stationIndex=obj.stationIndex;
+    if(typeof obj.puzzleIndex==="number") game.puzzleIndex=obj.puzzleIndex;
+    if(typeof obj.mistakes==="number") game.mistakes=obj.mistakes;
+    if(Array.isArray(obj.inventory)) game.inventory=obj.inventory;
+  }catch(e){}
+}
+function showFeedback(ok, text){
+  el.feedback.style.display="block";
+  el.feedback.className="feedback "+(ok?"good":"bad");
+  el.feedback.textContent=text;
+}
+function showHint(text){
+  if(!text){ el.hint.style.display="none"; return; }
+  el.hint.style.display="block";
+  el.hint.textContent="Hinweis: "+text;
+}
+function bumpMistake(){
+  game.mistakes += 1;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillMistakes.className = "pill bad";
+  save();
+  if(game.mistakes >= MAX_MISTAKES){ gameOver(); return true; }
+  return false;
+}
+function gameOver(){
+  el.sceneText.textContent =
+`GAME OVER
+
+Die Flut kommt schneller als gedacht.
+Du hast zu viele Fehlversuche – die Spuren sind verwischt.
+
+Tipp:
+• Lies die Aufgaben genau.
+• Nutze die Hinweise aus dem Inventar.
+• Ab Station 4 wird es B2-lastiger.`;
+  el.promptText.textContent="Ende";
+  el.ui.innerHTML="";
+  showFeedback(false, "Neu starten, wenn du es noch einmal versuchen willst.");
+  showHint("");
+  el.barFill.style.width="0%";
+}
+function advance(){
+  const st = stations[game.stationIndex];
+  game.puzzleIndex += 1;
+  if(game.puzzleIndex >= st.puzzles.length){
+    game.stationIndex += 1;
+    game.puzzleIndex = 0;
+  }
+  save();
+  render();
+}
+function shuffleInPlace(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=arr[i]; arr[i]=arr[j]; arr[j]=t;
+  }
+}
+function arraysEqual(a,b){
+  if(a.length!==b.length) return false;
+  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false;
+  return true;
+}
+
+el.btnReset.onclick=()=>{
+  if(confirm("Wirklich neu starten? Fortschritt wird gelöscht.")){
+    game.stationIndex=0; game.puzzleIndex=0; game.mistakes=0; game.inventory=[];
+    try{ localStorage.removeItem("sunset_beach_treasure_state"); }catch(e){}
+    render();
+  }
+};
+
+/* =========================
+   Spielinhalt: 30 Aufgaben – B1→B2
+   Story: Schatzsuche am Strand
+   ========================= */
+const stations = [
+
+/* ===== Station 1 (B1) ===== */
+{
+  title:"Station 1: Der Start am Strand",
+  level:"B1",
+  goal:"Erste Spur finden",
+  compass:"Startpunkt: Strandbar",
+  intro:
+`Die Sonne geht unter. Du stehst vor einer kleinen Strandbar.
+Auf dem Tresen liegt ein Zettel in einer Flasche.
+
+Auf dem Zettel steht:
+„Wenn du den Schatz willst, lies genau. Kleine Fehler kosten Zeit.“`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 1: Verstehen. Was ist die richtige Aussage?",
+      scene:
+`Zettel:
+
+„Geh zuerst zum Rettungsturm. Dann folge den Fußspuren bis zum großen Stein.“`,
+      choices:[
+        {t:"Ich gehe zuerst zum Rettungsturm.", ok:true, fb:"Richtig. „zuerst“ ist eindeutig."},
+        {t:"Ich gehe zuerst zum großen Stein.", ok:false, fb:"Falsch. Der Stein kommt später."},
+        {t:"Ich gehe irgendwohin und schaue dann.", ok:false, fb:"Falsch. Es gibt eine Reihenfolge."}
+      ],
+      hint:"Signalwörter: zuerst – dann.",
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 2: Ergänze EIN Wort.",
+      scene:`„Ich gehe zum Rettungsturm, ________ ich den Zettel verstanden habe.“`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="weil",
+      okText:"Richtig: weil.",
+      badText:"Nein. Grund → weil.",
+      hint:"Ursache/Begründung.",
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 3: Satzstellung. Welche Variante ist korrekt?",
+      scene:`Du willst sagen: „Ich bin müde, aber ich mache weiter.“`,
+      choices:[
+        {t:"Obwohl ich müde bin, mache ich weiter.", ok:true, fb:"Richtig."},
+        {t:"Obwohl ich bin müde, mache ich weiter.", ok:false, fb:"Falsch. Verb am Ende im obwohl-Satz."},
+        {t:"Obwohl ich müde bin, ich mache weiter.", ok:false, fb:"Falsch. Hauptsatz: Verb an Position 2."}
+      ],
+      hint:"Obwohl-Satz: Verb am Ende; Hauptsatz: Verb 2. Stelle.",
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 4: Ordne die Schritte (logisch).",
+      scene:"Ordne:",
+      items:[
+        "Ich lese den Zettel.",
+        "Ich gehe zum Rettungsturm.",
+        "Ich folge den Fußspuren.",
+        "Ich komme am großen Stein an."
+      ],
+      correctOrder:[0,1,2,3],
+      okText:"Richtig. Saubere Reihenfolge.",
+      badText:"Noch nicht. Erst lesen, dann handeln.",
+      hint:"Info → Handlung → Weg → Ziel."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 5: Erste Fundnotiz (mind. 14 Wörter).",
+      scene:
+`Schreibe 1 Satz ins Notizbuch: Was ist dein nächster Schritt und warum?`,
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=t.split(/\s+/).filter(Boolean);
+        const hasWhy=/(weil|da|deshalb)/i.test(t);
+        const hasTower=/(rettungsturm)/i.test(t);
+        return w.length>=14 && hasWhy && hasTower;
+      },
+      okText:"Gut. Notiz ist klar.",
+      badText:"Noch nicht. Mind. 14 Wörter + weil/da/deshalb + Rettungsturm.",
+      hint:"Beginne mit: „Als Nächstes gehe ich …, weil …“"
+    }
+  ]
+},
+
+/* ===== Station 2 (B1+) ===== */
+{
+  title:"Station 2: Der Rettungsturm",
+  level:"B1+",
+  goal:"Koordinate A sichern",
+  compass:"Richtung Nord: Rettungsturm",
+  intro:
+`Am Rettungsturm hängt ein kleines Schild, halb im Sand.
+Darunter ist ein Rätsel eingeritzt.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 6: Schild lesen. Was bedeutet es?",
+      scene:
+`Schild:
+
+„Nur wer leise bleibt, findet die Spur im Wind.“`,
+      choices:[
+        {t:"Ich sollte ruhig bleiben und genau beobachten.", ok:true, fb:"Richtig. Das ist die Botschaft."},
+        {t:"Ich sollte rennen, damit ich schneller bin.", ok:false, fb:"Falsch. „leise bleibt“."},
+        {t:"Ich sollte laut rufen, damit jemand hilft.", ok:false, fb:"Falsch. Gegenteil von leise."}
+      ],
+      hint:"Metapher: „Spur im Wind“ = Aufmerksamkeit."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 7: Ergänze das passende Wort (ein Wort).",
+      scene:`„Ich spreche nicht laut, ________ ich niemanden stören will.“`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="weil",
+      okText:"Richtig.",
+      badText:"Nein. Grund → weil.",
+      hint:"Begründung."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 8: Höfliche Frage (B1+).",
+      scene:
+`Ein Rettungsschwimmer steht dort. Du willst einen Hinweis.`,
+      choices:[
+        {t:"Entschuldigung, könnten Sie mir kurz sagen, wo die Fußspuren beginnen?", ok:true, fb:"Richtig. Höflich und klar."},
+        {t:"Wo Spuren?", ok:false, fb:"Zu knapp."},
+        {t:"Sagen Sie mir sofort alles!", ok:false, fb:"Unhöflich."}
+      ],
+      hint:"B1+: Modal + bitte/Entschuldigung."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 9: Koordinate A (Zahl).",
+      scene:
+`Der Rettungsschwimmer sagt:
+
+„Koordinate A ist die Anzahl der Wörter im Satz:
+‘Der Sand ist warm.’“
+
+Wie viele Wörter?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="4",
+      okText:"Richtig: Der(1) Sand(2) ist(3) warm(4).",
+      badText:"Nein. Zähle die Wörter.",
+      hint:"Artikel zählt als Wort.",
+      onSolve:()=> addInv("Koordinate A: 4 (Wortanzahl ‚Der Sand ist warm‘)")
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 10: Kurze Zusammenfassung (mind. 16 Wörter).",
+      scene:
+`Schreibe: Was hast du am Rettungsturm gelernt und was ist dein nächster Schritt?`,
+      placeholder:"Text …",
+      validate:(v)=>{
+        const t=v.trim(); const w=t.split(/\s+/).filter(Boolean);
+        const hasA=/koordinate/i.test(t) || /A\b/.test(t);
+        const hasNext=/(als nächstes|dann|danach)/i.test(t);
+        return w.length>=16 && hasA && hasNext;
+      },
+      okText:"Gut.",
+      badText:"Noch nicht. Mind. 16 Wörter + Bezug auf Koordinate A + nächster Schritt.",
+      hint:"„Ich habe Koordinate A notiert. Als Nächstes …“"
+    }
+  ]
+},
+
+/* ===== Station 3 (B1+/B2-) ===== */
+{
+  title:"Station 3: Der große Stein",
+  level:"B2-",
+  goal:"Koordinate B sichern",
+  compass:"Richtung West: Großer Stein",
+  intro:
+`Du folgst den Spuren. Am großen Stein siehst du Muscheln in einer Reihe.
+Es wirkt wie ein Code.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 11: Verstehen. Was ist wahrscheinlich richtig?",
+      scene:
+`Auf dem Stein steht:
+
+„Nicht zählen, was du wünschst – zähle, was du siehst.“`,
+      choices:[
+        {t:"Ich soll nur das nehmen, was wirklich sichtbar ist.", ok:true, fb:"Richtig."},
+        {t:"Ich soll raten und hoffen.", ok:false, fb:"Falsch."},
+        {t:"Ich soll einfach irgendeine Zahl wählen.", ok:false, fb:"Falsch."}
+      ],
+      hint:"Kein Raten."
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 12: Ordne zu einem sauberen Plan (B2-Logik).",
+      scene:"Ordne:",
+      items:[
+        "Ich beobachte die Muscheln genau.",
+        "Ich notiere die Anzahl.",
+        "Ich prüfe, ob es eine Wiederholung gibt.",
+        "Ich entscheide mich für die Koordinate."
+      ],
+      correctOrder:[0,1,2,3],
+      okText:"Richtig.",
+      badText:"Noch nicht.",
+      hint:"Erst sehen, dann notieren, dann prüfen, dann entscheiden."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 13: Koordinate B (Zahl).",
+      scene:
+`Muscheln: 3 kleine + 2 große + 1 kaputte.
+
+Koordinate B = Anzahl aller Muscheln.
+
+Zahl?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="6",
+      okText:"Richtig: 6.",
+      badText:"Nein. 3 + 2 + 1 = 6.",
+      hint:"Alles zählen, auch die kaputte.",
+      onSolve:()=> addInv("Koordinate B: 6 (Muscheln insgesamt)")
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 14: B2-Formulierung (präziser). Welche ist besser?",
+      scene:`Du willst sagen: „Ich habe den Code verstanden.“`,
+      choices:[
+        {t:"Ich habe die Struktur erkannt und die Anzahl überprüfbar notiert.", ok:true, fb:"Richtig. Präziser."},
+        {t:"Ich habe es gecheckt.", ok:false, fb:"Zu umgangssprachlich."},
+        {t:"Ich weiß es halt.", ok:false, fb:"Zu vage."}
+      ],
+      hint:"B2: präzise, nachvollziehbar."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 15: Begründung (mind. 18 Wörter) mit „obwohl“.",
+      scene:
+`Formuliere: Du machst weiter, obwohl es dunkel wird. (1 Satz)`,
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=t.split(/\s+/).filter(Boolean);
+        const hasObwohl=/\bobwohl\b/i.test(t);
+        const hasDark=/(dunkel|abend|sonne|untergeht)/i.test(t);
+        const hasContinue=/(mache\s+weiter|gehe\s+weiter|suche\s+weiter)/i.test(t);
+        return w.length>=18 && hasObwohl && hasDark && hasContinue;
+      },
+      okText:"Sehr gut.",
+      badText:"Noch nicht. Mind. 18 Wörter + obwohl + dunkel/Abend + weitermachen/weitersuchen.",
+      hint:"„Obwohl …, …“ oder „…, obwohl …“"
+    }
+  ]
+},
+
+/* ===== Station 4 (B2) ===== */
+{
+  title:"Station 4: Die Palmenlinie",
+  level:"B2",
+  goal:"Schlüsselwort C finden",
+  compass:"Richtung Süd: Palmenlinie",
+  intro:
+`Du erreichst eine Reihe Palmen. Zwischen den Wurzeln liegt ein nasser Zettel.
+Die Schrift ist verwischt, aber lesbar.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 16: Indirekte Rede (B2). Welche Variante ist korrekt?",
+      scene:
+`Auf dem Zettel steht (sinngemäß): „Der Schlüssel liegt im Wort.“`,
+      choices:[
+        {t:"Auf dem Zettel stand, der Schlüssel liege im Wort.", ok:true, fb:"Richtig. Konjunktiv I."},
+        {t:"Auf dem Zettel stand, der Schlüssel liegt im Wort.", ok:false, fb:"B2: besser Konjunktiv I."},
+        {t:"Auf dem Zettel stand, der Schlüssel im Wort.", ok:false, fb:"Unvollständig."}
+      ],
+      hint:"Konjunktiv I: liege."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 17: Präzise Umformung (B2).",
+      scene:
+`Formuliere präziser als „Der Zettel ist nass.“ (mind. 12 Wörter)`,
+      placeholder:"Satz …",
+      validate:(v)=>{
+        const t=v.trim(); const w=t.split(/\s+/).filter(Boolean);
+        const hasPrec=/(durchfeuchtet|aufgeweicht|vom wasser|vom meer|salzwasser)/i.test(t);
+        return w.length>=12 && hasPrec;
+      },
+      okText:"Gut. Präziser Ausdruck.",
+      badText:"Noch nicht. Mind. 12 Wörter + präziser Begriff (durchfeuchtet/aufgeweicht/vom Meerwasser).",
+      hint:"„Der Zettel ist vom Meerwasser durchfeuchtet und …“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 18: Bedeutung. Was meint „im Wort“ hier am ehesten?",
+      scene:
+`„Der Schlüssel liegt im Wort.“`,
+      choices:[
+        {t:"Das Wort selbst ist das Passwort/Schlüsselwort.", ok:true, fb:"Richtig."},
+        {t:"Man soll einen echten Schlüssel unter dem Wort suchen.", ok:false, fb:"Zu wörtlich."},
+        {t:"Es ist egal, welches Wort.", ok:false, fb:"Falsch."}
+      ],
+      hint:"Meta-Hinweis."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 19: Schlüsselwort C (ein Wort).",
+      scene:
+`Auf dem Zettel steht (leicht verwischt):
+
+„SCHLÜSSELWORT: ____“
+
+Du erkennst: Es ist ein typisches Strandwort: „muschel“.
+
+Gib das Wort ein:`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="muschel",
+      okText:"Richtig.",
+      badText:"Nein. Es ist das Strandwort „muschel“.",
+      hint:"Alles klein ist okay.",
+      onSolve:()=> addInv("Schlüsselwort C: muschel")
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 20: B2-Minibericht (2 Sätze, mind. 24 Wörter).",
+      scene:
+`Schreibe 2 Sätze:
+1) Was du gefunden hast (neutral).
+2) Was du als Nächstes machst (mit damit/um…zu).`,
+      placeholder:"2 Sätze …",
+      validate:(v)=>{
+        const t=v.trim();
+        const s=t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+        const w=t.split(/\s+/).filter(Boolean);
+        const hasFind=/(zettel|schluesselwort|schlüsselwort|palmen)/i.test(t);
+        const hasPurpose=/(damit|um\s+.+\s+zu)/i.test(t);
+        return s.length>=2 && w.length>=24 && hasFind && hasPurpose;
+      },
+      okText:"Sehr gut.",
+      badText:"Noch nicht. 2 Sätze + mind. 24 Wörter + Zettel/Schlüsselwort/Palmen + damit/um…zu.",
+      hint:"„… damit ich …“"
+    }
+  ]
+},
+
+/* ===== Station 5 (B2) ===== */
+{
+  title:"Station 5: Der Dünenpfad",
+  level:"B2",
+  goal:"Finale Route rekonstruieren",
+  compass:"Richtung Ost: Dünenpfad",
+  intro:
+`Die Düne wirft lange Schatten. Du siehst drei Wege: links, geradeaus, rechts.
+Ein kleiner Holzpfahl trägt eine letzte Anweisung.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 21: Negation verstehen.",
+      scene:
+`Pfahl:
+
+„Geh nicht nach rechts. Wenn du Koordinate A kennst, wähle den mittleren Weg.“`,
+      choices:[
+        {t:"Ich nehme den mittleren Weg.", ok:true, fb:"Richtig."},
+        {t:"Ich gehe nach rechts.", ok:false, fb:"Falsch. „nicht nach rechts“."},
+        {t:"Ich gehe links, weil es sicherer wirkt.", ok:false, fb:"Falsch. Es steht: mittlerer Weg."}
+      ],
+      hint:"Anweisung > Bauchgefühl."
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 22: B2-Argumentation ordnen.",
+      scene:"Ordne zu einer sauberen Begründung:",
+      items:[
+        "Deshalb folge ich der Anweisung und nehme den mittleren Weg.",
+        "Da die Anweisung ausdrücklich ‘nicht nach rechts’ sagt, schließe ich diesen Weg aus.",
+        "Ich habe Koordinate A bereits notiert und kann sie als Kriterium nutzen.",
+        "So reduziere ich das Risiko, die Spur zu verlieren."
+      ],
+      correctOrder:[1,2,0,3],
+      okText:"Sehr gut.",
+      badText:"Noch nicht. Erst Ausschluss, dann Kriterium, dann Entscheidung, dann Effekt.",
+      hint:"Ausschluss → Kriterium → Entscheidung → Wirkung."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 23: Kurze Präzisionsfrage (mind. 14 Wörter).",
+      scene:
+`Ein Tourist fragt: „Was machst du da?“
+Antworte kurz und präzise (B2), ohne zu viel zu erzählen.`,
+      placeholder:"Antwort …",
+      validate:(v)=>{
+        const t=v.trim(); const w=t.split(/\s+/).filter(Boolean);
+        const hasPrec=/(ich\s+folge|ich\s+suche|ich\s+verfolge)/i.test(t);
+        const hasInfo=/(hinweis|koordinate|schluesselwort|schlüsselwort)/i.test(t);
+        return w.length>=14 && hasPrec && hasInfo;
+      },
+      okText:"Gut.",
+      badText:"Noch nicht. Mind. 14 Wörter + „ich folge/suche/verfolge“ + Hinweis/Koordinate/Schlüsselwort.",
+      hint:"„Ich folge gerade einer Spur …“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 24: Stil. Welche Variante klingt B2-erwachsen?",
+      scene:`Du willst sagen, dass du nicht rätst.`,
+      choices:[
+        {t:"Ich handle nicht nach Gefühl, sondern überprüfe die Hinweise Schritt für Schritt.", ok:true, fb:"Richtig."},
+        {t:"Ich rate einfach.", ok:false, fb:"Nein."},
+        {t:"Mal gucken, was passiert.", ok:false, fb:"Zu vage."}
+      ],
+      hint:"B2: klarer Gegensatz (sondern)."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 25: Vor-Finale – Codeprinzip (ein Wort).",
+      scene:
+`Die Karte sagt:
+
+„A und B werden nicht addiert. Sie werden aneinandergereiht.“
+
+Wie heißt das (ein Wort)?`,
+      placeholder:"ein Wort",
+      validate:(v)=>{
+        const n=normalize(v);
+        return n==="verkettung" || n==="konkatenation";
+      },
+      okText:"Richtig.",
+      badText:"Nein. Es heißt Verkettung (oder Konkatenation).",
+      hint:"Aneinanderreihen."
+    }
+  ]
+},
+
+/* ===== Station 6 (Finale) ===== */
+{
+  title:"Station 6: Die Schatzkiste",
+  level:"B2",
+  goal:"Finalcode eingeben",
+  compass:"Ziel: Markierter Pfosten am Wasser",
+  intro:
+`Du erreichst einen markierten Pfosten direkt am Wasser.
+Dort ist eine kleine Metallkiste mit Zahlenschloss.
+
+Du brauchst:
+• Koordinate A
+• Koordinate B
+• Schlüsselwort C`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 26: Inventar-Check. Welche Aussage ist korrekt?",
+      scene:
+`Welche Kombination hast du gesammelt?`,
+      choices:[
+        {t:"A = 4, B = 6, C = muschel", ok:true, fb:"Richtig."},
+        {t:"A = 6, B = 4, C = muschel", ok:false, fb:"Vertauscht."},
+        {t:"A = 4, B = 6, C = palme", ok:false, fb:"Falsches Schlüsselwort."}
+      ],
+      hint:"Schau ins Inventar."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 27: Finalcode Teil 1 (Zahl).",
+      scene:
+`Finalcode-Teil 1 = A und B als Verkettung.
+
+Wenn A=4 und B=6, ist Teil 1 = ?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="46",
+      okText:"Richtig: 46.",
+      badText:"Nein. Verkettung: 4 + 6 → 46.",
+      hint:"Nicht addieren."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 28: Schlüsselwort bestätigen (ein Wort).",
+      scene:
+`Gib Schlüsselwort C ein:`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="muschel",
+      okText:"Richtig.",
+      badText:"Nein. Schlüsselwort steht im Inventar.",
+      hint:"Alles klein ist okay."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 29: Finaler Code (Text).",
+      scene:
+`Finaler Code = (A und B verkettet) + "-" + Schlüsselwort C
+
+Beispiel: 46-muschel
+
+Gib den Code ein:`,
+      placeholder:"z.B. 46-muschel",
+      validate:(v)=>{
+        const hasA = game.inventory.some(x=>x.includes("Koordinate A: 4"));
+        const hasB = game.inventory.some(x=>x.includes("Koordinate B: 6"));
+        const hasC = game.inventory.some(x=>x.includes("Schlüsselwort C: muschel"));
+        if(!(hasA && hasB && hasC)) return false;
+        return normalize(v) === "46 muschel" || normalize(v)==="46 muschel" || (v.trim().toLowerCase()==="46-muschel");
+      },
+      okText:"KLICK. Das Schloss springt auf. ✅",
+      badText:"Falsch – oder dir fehlen Funde im Inventar. Du brauchst A=4, B=6, C=muschel.",
+      hint:"Exakt: 46-muschel"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 30: Finale Entscheidung (Story).",
+      scene:
+`In der Kiste liegt kein Gold – sondern ein kleiner Brief:
+
+„Der wahre Schatz ist: Ausdauer + Genauigkeit.“
+
+Was nimmst du mit?`,
+      choices:[
+        {t:"Ich bleibe genau, auch wenn es länger dauert.", ok:true, fb:"Perfekt. Ende ✅"},
+        {t:"Ich rate beim nächsten Mal schneller.", ok:false, fb:"Das widerspricht der Botschaft."},
+        {t:"Ich höre auf, wenn es schwierig wird.", ok:false, fb:"Dann findest du nie den Schatz."}
+      ],
+      hint:"Storyabschluss."
+    }
+  ]
+}
+
+];
+
+/* =========================
+   Render
+   ========================= */
+function render(){
+  renderInventory();
+
+  if(game.mistakes >= MAX_MISTAKES){ gameOver(); return; }
+
+  const total = totalPuzzles();
+
+  if(game.stationIndex >= stations.length){
+    el.sceneText.textContent =
+`GESCHAFFT ✅
+
+Du hast die Schatzsuche abgeschlossen.
+Du hast Hinweise gesammelt, logisch kombiniert und den Code korrekt gebildet.
+
+Sunset Beach – Ende.`;
+    el.promptText.textContent="Ende";
+    el.ui.innerHTML="";
+    showFeedback(true, "Glückwunsch! Schatz gefunden.");
+    showHint("");
+    el.pillStation.textContent="Station 6/6";
+    el.pillLevel.textContent="Niveau: B2";
+    el.pillGoal.textContent="Ziel: Schatz gefunden";
+    el.pillPuzzles.textContent=`Aufgabe: ${total}/${total}`;
+    el.barFill.style.width="100%";
+    el.compassText.textContent="Kompass: Ziel erreicht";
+    return;
+  }
+
+  const st = stations[game.stationIndex];
+  const pz = st.puzzles[game.puzzleIndex];
+  const solved = solvedSoFar();
+
+  el.pillStation.textContent = `Station ${game.stationIndex+1}/6`;
+  el.pillLevel.textContent = `Niveau: ${st.level}`;
+  el.pillGoal.textContent = `Ziel: ${st.goal}`;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillPuzzles.textContent = `Aufgabe: ${solved+1}/${total}`;
+  el.barFill.style.width = Math.round((solved/total)*100) + "%";
+  el.compassText.textContent = "Kompass: " + (st.compass || "—");
+
+  let scene="";
+  if(game.puzzleIndex===0){
+    scene += `[${st.title}]\n\n${st.intro}\n\n—\n\n`;
+  }
+  scene += pz.scene;
+
+  el.sceneText.textContent=scene;
+  el.promptText.textContent=pz.prompt;
+  el.meta.textContent = `${st.title} • ${st.level} • Aufgabe ${solved+1}/30`;
+
+  el.feedback.style.display="none";
+  showHint(pz.hint||"");
+  el.ui.innerHTML="";
+
+  const onSolved=()=>{
+    if(typeof pz.onSolve==="function") pz.onSolve();
+    showFeedback(true, pz.okText || "Richtig.");
+    setTimeout(()=>advance(), 850);
+  };
+  const onWrong=()=>{
+    showFeedback(false, pz.badText || "Falsch.");
+    bumpMistake();
+  };
+
+  if(pz.type==="mc"){
+    const box=document.createElement("div");
+    box.className="choices";
+    pz.choices.forEach(ch=>{
+      const b=document.createElement("button");
+      b.textContent=ch.t;
+      b.onclick=()=>{
+        if(ch.ok){
+          if(ch.fb) showFeedback(true, ch.fb);
+          if(typeof pz.onSolve==="function") pz.onSolve();
+          setTimeout(()=>advance(), 850);
+        }else{
+          if(ch.fb) showFeedback(false, ch.fb);
+          bumpMistake();
+        }
+      };
+      box.appendChild(b);
+    });
+    el.ui.appendChild(box);
+  }
+
+  if(pz.type==="input"){
+    const row=document.createElement("div");
+    row.className="inputRow";
+    const inp=document.createElement("input");
+    inp.type="text";
+    inp.placeholder=pz.placeholder||"Deine Eingabe …";
+    inp.autocomplete="off";
+
+    const btn=document.createElement("button");
+    btn.className="smallBtn";
+    btn.textContent="Prüfen";
+    btn.onclick=()=>{
+      const val=inp.value||"";
+      const ok=pz.validate(val);
+      if(ok) onSolved(); else onWrong();
+    };
+    inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter") btn.click(); });
+
+    row.appendChild(inp);
+    row.appendChild(btn);
+    el.ui.appendChild(row);
+  }
+
+  if(pz.type==="order"){
+    const info=document.createElement("div");
+    info.className="muted";
+    info.style.marginTop="6px";
+    info.textContent="Ziehe die Elemente in die richtige Reihenfolge (oben = 1). Danach: Prüfen.";
+
+    const ul=document.createElement("ul");
+    ul.className="list";
+
+    const indexed=pz.items.map((t,i)=>({t,i}));
+    shuffleInPlace(indexed);
+
+    indexed.forEach(obj=>{
+      const li=document.createElement("li");
+      li.className="dragItem";
+      li.draggable=true;
+      li.dataset.idx=String(obj.i);
+      li.textContent=obj.t;
+      ul.appendChild(li);
+    });
+
+    let dragEl=null;
+    ul.addEventListener("dragstart",(e)=>{
+      dragEl=e.target.closest(".dragItem");
+      if(!dragEl) return;
+      e.dataTransfer.effectAllowed="move";
+    });
+    ul.addEventListener("dragover",(e)=>{
+      e.preventDefault();
+      const over=e.target.closest(".dragItem");
+      if(!over || !dragEl || over===dragEl) return;
+      const rect=over.getBoundingClientRect();
+      const next=(e.clientY-rect.top)>(rect.height/2);
+      ul.insertBefore(dragEl, next ? over.nextSibling : over);
+    });
+    ul.addEventListener("drop",(e)=>e.preventDefault());
+
+    const btnRow=document.createElement("div");
+    btnRow.className="inputRow";
+
+    const btnCheck=document.createElement("button");
+    btnCheck.className="smallBtn";
+    btnCheck.textContent="Reihenfolge prüfen";
+    btnCheck.onclick=()=>{
+      const cur=Array.from(ul.querySelectorAll(".dragItem")).map(li=>Number(li.dataset.idx));
+      const ok=arraysEqual(cur, pz.correctOrder);
+      if(ok) onSolved(); else onWrong();
+    };
+
+    const btnShuffle=document.createElement("button");
+    btnShuffle.className="smallBtn ghost";
+    btnShuffle.textContent="Neu mischen";
+    btnShuffle.onclick=()=>{
+      const items=Array.from(ul.querySelectorAll(".dragItem"));
+      shuffleInPlace(items);
+      items.forEach(li=>ul.appendChild(li));
+    };
+
+    btnRow.appendChild(btnCheck);
+    btnRow.appendChild(btnShuffle);
+
+    el.ui.appendChild(info);
+    el.ui.appendChild(ul);
+    el.ui.appendChild(btnRow);
+  }
+}
+
+/* Start */
+load();
+render();
+</script>
+</body>
+</html>
